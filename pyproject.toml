@@ -1,0 +1,36 @@
+[project]
+name = "deployex-agent-api-mcp"
+version = "0.1.0"
+description = "MCP server wrapping the DeployEx Agent API - check rollout status, read logs, and operate an app without the dashboard"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+  "mcp>=1.2.0,<2",
+  "httpx>=0.27",
+]
+
+[project.urls]
+Homepage = "https://github.com/deployex/agent-api-mcp"
+"DeployEx Agent API" = "https://github.com/deployex/deployex/blob/main/guides/docs/agent-api/README.md"
+
+[project.scripts]
+deployex-agent-mcp = "deployex_agent_mcp.server:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.24",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deployex_agent_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
