@@ -24,7 +24,7 @@ uvx deployex-agent-api-mcp
 or, from a local checkout:
 
 ```bash
-uv run --directory /path/to/agent-api-mcp deployex-agent-mcp
+uv run --directory /path/to/agent-api-mcp deployex-agent-api-mcp
 ```
 
 Point an MCP client at it with its own config, for example Claude Code's `.mcp.json` or Claude Desktop's `claude_desktop_config.json`:

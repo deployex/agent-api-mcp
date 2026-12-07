@@ -1,6 +1,6 @@
 [project]
 name = "deployex-agent-api-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server wrapping the DeployEx Agent API - check rollout status, read logs, and operate an app without the dashboard"
 readme = "README.md"
 license = "MIT"
@@ -15,7 +15,7 @@ Homepage = "https://github.com/deployex/agent-api-mcp"
 "DeployEx Agent API" = "https://github.com/deployex/deployex/blob/main/guides/docs/agent-api/README.md"
 
 [project.scripts]
-deployex-agent-mcp = "deployex_agent_mcp.server:main"
+deployex-agent-api-mcp = "deployex_agent_mcp.server:main"
 
 [project.optional-dependencies]
 dev = [
