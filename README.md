@@ -89,3 +89,24 @@ uv run pytest
 Tests mock the Agent API's HTTP responses with `httpx.MockTransport` - no real DeployEx host is needed to run them.
 
 `smoke_test.py` is a separate, manual end-to-end check: it starts the real server over stdio, a fake Agent API over plain HTTP, and a real MCP client, then calls `list_tools` and a few tools through the actual transport - the part the mocked unit tests never exercise. Run it with `uv run python smoke_test.py`.
+
+## Releasing
+
+Publishing to PyPI goes through `.github/workflows/publish.yml` via [trusted publishing](https://docs.pypi.org/trusted-publishers/) - no API token is stored anywhere, in GitHub or otherwise.
+
+### One-time setup (not done yet - this is what makes `uvx deployex-agent-api-mcp` work)
+
+1. Sign in at [pypi.org](https://pypi.org) and go to Account settings -> Publishing.
+2. Add a **pending publisher** - the project does not need to exist on PyPI yet:
+   - PyPI project name: `deployex-agent-api-mcp`
+   - Owner: `deployex`
+   - Repository name: `agent-api-mcp`
+   - Workflow name: `publish.yml`
+   - Environment name: `pypi`
+3. That's it. No token is generated or copied anywhere - the first run of `publish.yml` below claims the pending publisher and the project goes live.
+
+### Every release after that
+
+1. Bump `version` in `pyproject.toml` and merge that.
+2. Create a GitHub Release from a tag matching the new version, e.g. `v0.2.0` (the **Releases** page on GitHub, or `gh release create v0.2.0 --generate-notes`).
+3. Publishing the release triggers `publish.yml`, which builds the package and uploads it to PyPI through the trusted-publisher connection above - no manual `uv publish` step, no token to rotate.
