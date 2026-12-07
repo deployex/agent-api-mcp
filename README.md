@@ -17,14 +17,11 @@ This wraps every resource in the Agent API's [OpenAPI document](https://github.c
 
 ## Install and configure
 
-```bash
-uvx deployex-agent-api-mcp
-```
-
-or, from a local checkout:
+Not published to PyPI yet, so install from a checkout of this repository:
 
 ```bash
-uv run --directory /path/to/agent-api-mcp deployex-agent-mcp
+git clone https://github.com/deployex/agent-api-mcp.git
+uv run --directory agent-api-mcp deployex-agent-mcp
 ```
 
 Point an MCP client at it with its own config, for example Claude Code's `.mcp.json` or Claude Desktop's `claude_desktop_config.json`:
@@ -33,8 +30,8 @@ Point an MCP client at it with its own config, for example Claude Code's `.mcp.j
 {
   "mcpServers": {
     "deployex": {
-      "command": "uvx",
-      "args": ["deployex-agent-api-mcp"],
+      "command": "uv",
+      "args": ["run", "--directory", "/path/to/agent-api-mcp", "deployex-agent-mcp"],
       "env": {
         "DEPLOYEX_AGENT_API_URL": "http://10.0.1.11:5002",
         "DEPLOYEX_AGENT_API_TOKEN": "the-token-from-DEPLOYEX_API_TOKENS"
@@ -43,6 +40,8 @@ Point an MCP client at it with its own config, for example Claude Code's `.mcp.j
   }
 }
 ```
+
+Once this is published to PyPI, `uvx deployex-agent-api-mcp` will work in place of the `uv run --directory` form above, both at the command line and in a client's `command`/`args`.
 
 | Variable | Required | Default | Meaning |
 |---|---|---|---|
