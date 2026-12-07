@@ -17,11 +17,14 @@ This wraps every resource in the Agent API's [OpenAPI document](https://github.c
 
 ## Install and configure
 
-Not published to PyPI yet, so install from a checkout of this repository:
+```bash
+uvx deployex-agent-api-mcp
+```
+
+or, from a local checkout:
 
 ```bash
-git clone https://github.com/deployex/agent-api-mcp.git
-uv run --directory agent-api-mcp deployex-agent-mcp
+uv run --directory /path/to/agent-api-mcp deployex-agent-mcp
 ```
 
 Point an MCP client at it with its own config, for example Claude Code's `.mcp.json` or Claude Desktop's `claude_desktop_config.json`:
@@ -30,8 +33,8 @@ Point an MCP client at it with its own config, for example Claude Code's `.mcp.j
 {
   "mcpServers": {
     "deployex": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/agent-api-mcp", "deployex-agent-mcp"],
+      "command": "uvx",
+      "args": ["deployex-agent-api-mcp"],
       "env": {
         "DEPLOYEX_AGENT_API_URL": "http://10.0.1.11:5002",
         "DEPLOYEX_AGENT_API_TOKEN": "the-token-from-DEPLOYEX_API_TOKENS"
@@ -40,8 +43,6 @@ Point an MCP client at it with its own config, for example Claude Code's `.mcp.j
   }
 }
 ```
-
-Once this is published to PyPI, `uvx deployex-agent-api-mcp` will work in place of the `uv run --directory` form above, both at the command line and in a client's `command`/`args`.
 
 | Variable | Required | Default | Meaning |
 |---|---|---|---|
@@ -94,18 +95,14 @@ Tests mock the Agent API's HTTP responses with `httpx.MockTransport` - no real D
 
 Publishing to PyPI goes through `.github/workflows/publish.yml` via [trusted publishing](https://docs.pypi.org/trusted-publishers/) - no API token is stored anywhere, in GitHub or otherwise.
 
-### One-time setup (not done yet - this is what makes `uvx deployex-agent-api-mcp` work)
+### One-time setup (done - [v0.1.0](https://github.com/deployex/agent-api-mcp/releases/tag/v0.1.0) claimed it)
+
+This only needs repeating if the trusted publisher is ever removed from the PyPI project:
 
 1. Sign in at [pypi.org](https://pypi.org) and go to Account settings -> Publishing.
-2. Add a **pending publisher** - the project does not need to exist on PyPI yet:
-   - PyPI project name: `deployex-agent-api-mcp`
-   - Owner: `deployex`
-   - Repository name: `agent-api-mcp`
-   - Workflow name: `publish.yml`
-   - Environment name: `pypi`
-3. That's it. No token is generated or copied anywhere - the first run of `publish.yml` below claims the pending publisher and the project goes live.
+2. Add a publisher for `deployex-agent-api-mcp`, owner `deployex`, repository `agent-api-mcp`, workflow `publish.yml`, environment `pypi`.
 
-### Every release after that
+### Every release
 
 1. Bump `version` in `pyproject.toml` and merge that.
 2. Create a GitHub Release from a tag matching the new version, e.g. `v0.2.0` (the **Releases** page on GitHub, or `gh release create v0.2.0 --generate-notes`).
