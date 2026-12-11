@@ -31,6 +31,25 @@ async def test_get_app_sends_the_bearer_token_and_parses_json():
     assert seen["path"] == "/v1/apps/myphoenixapp"
 
 
+async def test_the_appup_tools_request_the_paths_of_the_two_versions():
+    seen = []
+    appup = {"from_version": "1.4.1", "to_version": "1.4.2", "apps": []}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append((request.method, request.url.path))
+        return httpx.Response(200, json=appup)
+
+    client = make_client(handler)
+
+    assert await client.get_app_appup("myphoenixapp", "1.4.1", "1.4.2") == appup
+    assert await client.get_node_appup("0.9.4", "0.9.5") == appup
+
+    assert seen == [
+        ("GET", "/v1/apps/myphoenixapp/appups/1.4.1/1.4.2"),
+        ("GET", "/v1/node/appups/0.9.4/0.9.5"),
+    ]
+
+
 async def test_get_app_logs_sends_query_params():
     seen = {}
 

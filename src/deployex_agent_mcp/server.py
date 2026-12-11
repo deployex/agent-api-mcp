@@ -89,6 +89,18 @@ async def get_node_relup(from_version: str, to_version: str) -> dict:
     return await _primary_client().get_node_relup(from_version, to_version)
 
 
+@mcp.tool()
+async def get_node_appup(from_version: str, to_version: str) -> dict:
+    """The appups DeployEx kept for a hot upgrade of itself between two versions, on the
+    primary host: under `apps`, one entry for every OTP application whose code the upgrade
+    replaced, with its new `vsn`, the `appup` script it was upgraded with, and in `jellyfish`
+    what Jellyfish recorded when it wrote that script (`name`, `type`, `from`, `to` and the
+    `raw` file). An application whose appup has no Jellyfish metadata is not listed. Where `get_node_relup` shows the steps the node ran, this shows the
+    instructions they were built from. A 404 means none was kept: a DeployEx release without
+    this resource, or an upgrade from before it."""
+    return await _primary_client().get_node_appup(from_version, to_version)
+
+
 # ---------------------------------------------------------------------------
 # Apps - the apps DeployEx monitors on the primary host
 # ---------------------------------------------------------------------------
@@ -119,6 +131,19 @@ async def get_app_relup(name: str, from_version: str, to_version: str) -> dict:
     """The relup DeployEx kept for a hot upgrade of one app between two versions, on the
     primary host: the steps it ran, and what each one did."""
     return await _primary_client().get_app_relup(name, from_version, to_version)
+
+
+@mcp.tool()
+async def get_app_appup(name: str, from_version: str, to_version: str) -> dict:
+    """The appups DeployEx kept for a hot upgrade of one app between two versions, on the
+    primary host: under `apps`, one entry for every OTP application whose code the upgrade
+    replaced - the app itself and the dependencies that changed - with its new `vsn`, the
+    `appup` script it was upgraded with, and in `jellyfish` what Jellyfish recorded when it
+    wrote that script (`name`, `type`, `from`, `to` and the `raw` file). An application whose
+    appup has no Jellyfish metadata is not listed. Use it with
+    `get_app_relup` to see why an upgrade did what it did: the appup says how each module
+    was meant to be replaced, the relup what the node ran. A 404 means none was kept."""
+    return await _primary_client().get_app_appup(name, from_version, to_version)
 
 
 @mcp.tool()

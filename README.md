@@ -60,10 +60,12 @@ Each host answers for itself only - a DeployEx host never speaks for another one
 | `get_node` | `GET /v1/node` | `read` |
 | `get_node_versions` | `GET /v1/node/versions` | `read` |
 | `get_node_relup` | `GET /v1/node/relups/{from}/{to}` | `read` |
+| `get_node_appup` | `GET /v1/node/appups/{from}/{to}` | `read` |
 | `list_apps` | `GET /v1/apps` | `read` |
 | `get_app` | `GET /v1/apps/{name}` | `read` |
 | `get_app_versions` | `GET /v1/apps/{name}/versions` | `read` |
 | `get_app_relup` | `GET /v1/apps/{name}/relups/{from}/{to}` | `read` |
+| `get_app_appup` | `GET /v1/apps/{name}/appups/{from}/{to}` | `read` |
 | `get_app_ghosted` | `GET /v1/apps/{name}/ghosted` | `read` |
 | `get_app_logs` | `GET /v1/apps/{name}/logs` | `read` |
 | `restart_app` | `POST /v1/apps/{name}/restart` | `operate` |
@@ -74,7 +76,16 @@ Each host answers for itself only - a DeployEx host never speaks for another one
 
 A tool's docstring, visible to the MCP client, carries the same detail the Agent API guide gives each resource - an agent reading the tool list does not need the guide open at the same time, though the OpenAPI document remains the source of truth for the HTTP shape underneath.
 
+`get_node_appup` and `get_app_appup` need a DeployEx release that keeps the appups of a hot
+upgrade; against an older one they answer with a 404.
+
 ## What this does not do (yet)
+
+- **No Observer Web tools.** A DeployEx that serves Observer Web's JSON API under `/v1/observer`
+  of the Agent API - processes, tables, logs, metrics, crash dumps and tracing of every node -
+  is reached with [observer-web-mcp](https://github.com/deployex/observer-web-mcp), pointed at
+  `http://<host>:5002/v1/observer` with the same token. There the `operate` scope also starts a
+  trace and loads a crash dump, and a third scope, `inspect`, shows what a process holds.
 
 - **No event stream.** The Agent API's Phoenix Channels socket (`events`, `apps`, `logs:<sname>:<type>`) is not representable as MCP tools the way the HTTP resources are, and stays out of scope here. `get_app_logs` with `since` covers polling for an agent that does not need push updates.
 - **No fleet-wide operate.** `restart_app`, `remove_ghosted_version`, `clear_ghosted_versions`, and `set_app_mode` all act on the primary host only, the same as the Agent API itself - there's no fan-out to every host in `DEPLOYEX_AGENT_API_HOSTS`. Each host's operate calls already write their own audit line, so fanning out from here would still need per-host confirmation, not a single call.
