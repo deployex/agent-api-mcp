@@ -1,6 +1,6 @@
 [project]
 name = "deployex-agent-api-mcp"
-version = "0.2.0"
+version = "1.0.0"
 description = "MCP server wrapping the DeployEx Agent API - check rollout status, read logs, and operate an app without the dashboard"
 readme = "README.md"
 license = "MIT"
