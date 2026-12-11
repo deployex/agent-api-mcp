@@ -64,6 +64,9 @@ class AgentApiClient:
     async def get_node_relup(self, from_version: str, to_version: str) -> dict:
         return await self._request("GET", f"/v1/node/relups/{from_version}/{to_version}")
 
+    async def get_node_appup(self, from_version: str, to_version: str) -> dict:
+        return await self._request("GET", f"/v1/node/appups/{from_version}/{to_version}")
+
     # -- Apps -----------------------------------------------------------------
 
     async def list_apps(self) -> dict:
@@ -77,6 +80,9 @@ class AgentApiClient:
 
     async def get_app_relup(self, name: str, from_version: str, to_version: str) -> dict:
         return await self._request("GET", f"/v1/apps/{name}/relups/{from_version}/{to_version}")
+
+    async def get_app_appup(self, name: str, from_version: str, to_version: str) -> dict:
+        return await self._request("GET", f"/v1/apps/{name}/appups/{from_version}/{to_version}")
 
     async def get_app_ghosted(self, name: str) -> dict:
         return await self._request("GET", f"/v1/apps/{name}/ghosted")

@@ -86,7 +86,7 @@ async def main() -> None:
             print(f"tools ({len(tool_names)}): {tool_names}")
             assert "check_rollout" in tool_names
             assert "get_app" in tool_names
-            assert len(tool_names) == 14, f"expected 14 tools, got {len(tool_names)}"
+            assert len(tool_names) == 16, f"expected 16 tools, got {len(tool_names)}"
 
             result = await session.call_tool("get_app", {"name": "myphoenixapp"})
             assert not result.isError, result.content
