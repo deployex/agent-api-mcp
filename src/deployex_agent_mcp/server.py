@@ -108,14 +108,21 @@ async def get_node_appup(from_version: str, to_version: str) -> dict:
 
 @mcp.tool()
 async def list_apps() -> dict:
-    """Every app the primary host monitors: mode, ghosted versions, and instances."""
+    """Every app the primary host monitors: mode, ghosted versions, instances, and readiness.
+
+    `readiness.type` is "timeout", "otp" or "http", and `readiness.checks_application_health`
+    is false for "timeout" and for "otp" with no custom function - both only prove the
+    release booted, not that it can serve a request. A "running" app with
+    checks_application_health false can still be answering every request with an error;
+    only a true value ruled that out before DeployEx promoted it."""
     return await _primary_client().list_apps()
 
 
 @mcp.tool()
 async def get_app(name: str) -> dict:
-    """One monitored app on the primary host: its mode, ghosted versions, and instances,
-    each with its sname, version, and status."""
+    """One monitored app on the primary host: its mode, ghosted versions, instances (each
+    with its sname, version, and status), and readiness - see `list_apps` for what
+    `readiness.checks_application_health` means."""
     return await _primary_client().get_app(name)
 
 
@@ -233,6 +240,11 @@ async def check_rollout(name: str, version: str) -> dict:
     never serving anything. It does mean current.json should point back at a known-good
     version, so a new or restarted host does not spend its own deploy_rollback_timeout_ms
     rediscovering the same bad release.
+
+    "running" means the release passed whatever readiness check that app is configured with -
+    see `list_apps`'s note on `readiness.checks_application_health`. With that false, "running"
+    only proves the release booted, not that it can serve a request; call `get_app` on a host
+    that matters and check its readiness before trusting "running" alone.
     """
     results: dict[str, dict[str, Any]] = {}
 

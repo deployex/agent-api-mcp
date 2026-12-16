@@ -79,6 +79,11 @@ A tool's docstring, visible to the MCP client, carries the same detail the Agent
 `get_node_appup` and `get_app_appup` need a DeployEx release that keeps the appups of a hot
 upgrade; against an older one they answer with a 404.
 
+`list_apps` and `get_app` include a `readiness` field (type, and whether it checks the
+application's own health rather than just that it booted) on a DeployEx release that has it
+([`deployex#476`](https://github.com/deployex/deployex/pull/476)); against an older one the
+key is simply absent, not an error.
+
 ## What this does not do (yet)
 
 - **No Observer Web tools.** A DeployEx that serves Observer Web's JSON API under `/v1/observer`
